@@ -1,7 +1,7 @@
 [project]
 name = "nimbus"
 version = "0.1.0"
-description = "Sistemas simulados, diretório e verificador da empresa Nimbus"
+description = "Esteira de acessos da Nimbus com Google ADK, mais os sistemas simulados, o diretório e o verificador"
 requires-python = ">=3.12"
 dependencies = [
     "fastapi",
@@ -9,6 +9,8 @@ dependencies = [
     "mcp>=1.20,<2",
     "pydantic",
     "httpx",
+    "google-adk[mcp]==2.16.0",
+    "python-dotenv",
 ]
 
 [dependency-groups]
@@ -20,6 +22,7 @@ dev = [
 nimbus-sistemas = "nimbus.sistemas:main"
 nimbus-diretorio = "nimbus.diretorio_mcp:main"
 nimbus-verificar = "nimbus.verificar:main"
+esteira-api = "esteira.api:main"
 
 [build-system]
 requires = ["uv_build"]
@@ -27,6 +30,7 @@ build-backend = "uv_build"
 
 [tool.uv.build-backend]
 module-root = ""
+module-name = ["nimbus", "esteira"]
 
 [tool.pytest.ini_options]
 testpaths = ["testes"]
